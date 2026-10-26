@@ -232,6 +232,44 @@ namespace Vector3DProcesses
             return theta;
         }
 
+        public Vector3D GetParallelProj(Vector3D u, Vector3D v)
+        {
+            float value = DotProduct(u, v);
+            value /= v.GetMagSq();
+            return new Vector3D(value * v.GetX(), value * v.GetY(), value * v.GetZ());
+
+        }
+
+        public Vector3D GetPerpProj(Vector3D u, Vector3D v)
+        {
+            return u - GetParallelProj(u, v);
+        }
+
+        //Vector3D CrossProductPolar(float mag1, float mag2, float deg1, float deg2)
+        //{
+
+        //}
+
+        public Vector3D CrossProductComponent(Vector3D u, Vector3D v)
+        {
+            float x = u.y * v.z - u.z * v.y;
+            float y = u.z * v.x - u.x * v.z;
+            float z = u.x * v.y - u.y * v.x;
+            return new Vector3D(x, y, z);
+        }
+
+        public Vector3D ClosestPointOnLine(Vector3D Q, Vector3D P, Vector3D d)
+        {
+            Vector3D PQ = Q - P;
+            return new Vector3D(P + GetParallelProj(PQ, d));
+        }
+
+        public Vector3D ClosestPointOnPlane(Vector3D Q, Vector3D P, Vector3D n)
+        {
+            Vector3D PQ = Q - P;
+            return new Vector3D(Q - GetParallelProj(n, PQ));
+        }
+
         #endregion
 
     } // end class Vector3D
