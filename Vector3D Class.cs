@@ -67,9 +67,9 @@ namespace Vector3DProcesses
 
         #region Printers
 
-        public string PrintRect() //Returns the vector as a string
+        public string PrintRect() //Returns the vector as a string, truncated to 2 decimal positions
         {
-            string s = ("(" + x + "," + y + "," + z + ")");
+            string s = ($"({x:N2}, {y:N2}, {z:N2})");
             return s;
         }
         public string PrintMag() //Returns the magnitude squared as a string

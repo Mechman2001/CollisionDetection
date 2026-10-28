@@ -4,13 +4,72 @@ internal class Program
 {
     static void Main(string[] args)
     {
-        RunSphereSimulation();
+        //RunSpherePlaneSimulation();
+        RunCircleSphereSimulation();
     }
 
-    static void RunSphereSimulation()
+    static void RunCircleSphereSimulation()
+    {
+        Console.Write("Input the initial position of the first circle or sphere, use commas to separate the numbers: ");
+        var input = Console.ReadLine();
+        Vector3D pos1 = ConvertStringToVector(input);
+
+        Console.Write("Input the radius of the first circle or sphere: ");
+        float rad1 = float.Parse(Console.ReadLine());
+
+        Console.Write("Input the initial position of the second circle or sphere, use commas to separate the numbers: ");
+        input = Console.ReadLine();
+        Vector3D pos2 = ConvertStringToVector(input);
+
+        Console.Write("Input the radius of the second circle or sphere: ");
+        float rad2 = float.Parse(Console.ReadLine());
+
+        Console.Write("Input the velocity of the first circle or sphere: ");
+        input = Console.ReadLine();
+        Vector3D velocity1 = ConvertStringToVector(input);
+
+        Console.Write("Input the velocity of the second circle or sphere: ");
+        input = Console.ReadLine();
+        Vector3D velocity2 = ConvertStringToVector(input);
+
+        Console.Write("Input the desired time-step in seconds: ");
+        float timeStep = float.Parse(Console.ReadLine());
+
+        float t = 0;
+
+        while (t < 10f)
+        {
+            if (AreSpheresColliding(pos1, rad1, pos2, rad2))
+            {
+                Console.WriteLine($"The objects collided.");
+                break;
+            }
+            else Console.WriteLine("The objects are not colliding");
+            Console.WriteLine($"Object 1 position: {pos1.PrintRect()}");
+            Console.WriteLine($"Object 2 position: {pos2.PrintRect()}\n");
+            
+
+            pos1 += velocity1 * timeStep;
+            pos2 += velocity2 * timeStep;
+
+            t += timeStep;
+        }
+    }
+
+    static void RunAABBSimulation()
+    {
+
+    }
+
+    static void RunCircleLineSimulation()
+    {
+
+    }
+
+    static void RunSpherePlaneSimulation()
     {
         Console.WriteLine("Input test parameters for Sphere Plane collision simulation: ");
-        Console.Write("Input the initial position of the sphere, use commas to seperate the numbers: ");
+        Console.Write("Input the initial position of the sphere, use commas to separate the numbers: ");
         var input = Console.ReadLine();
         Vector3D spherePos = ConvertStringToVector(input);
 
@@ -29,7 +88,7 @@ internal class Program
         input = Console.ReadLine();
         Vector3D velocity = ConvertStringToVector(input);
 
-        Console.Write("Input the rdesired timestep in seconds: ");
+        Console.Write("Input the desired time-step in seconds: ");
         float timeStep = float.Parse(Console.ReadLine());
 
         float t = 0;
@@ -39,6 +98,7 @@ internal class Program
             if (IsSphereCollidingPlane(spherePos, sphereRad, pointOnPlane, normal) == true)
             {
                 Console.WriteLine($"There sphere collided with the plane at position: {spherePos.PrintRect()}");
+                break;
             }
             else Console.WriteLine("The sphere is not colliding with the plane");
             Console.WriteLine(spherePos.PrintRect());
@@ -48,6 +108,7 @@ internal class Program
             t += timeStep;
         }
     }
+
 
     static bool AreSpheresColliding(Vector3D pos1, float rad1, Vector3D pos2, float rad2)
     {
@@ -59,6 +120,16 @@ internal class Program
             return true;
         }
         else return false;
+    }
+
+    static bool AreBoxesColliding()
+    {
+
+    }
+
+    public static bool IsCirlceCollidingLine()
+    {
+
     }
 
     public static bool IsSphereCollidingPlane(Vector3D spherePos, float sphereRadius, Vector3D pointOnPlane, Vector3D planeNormal)
