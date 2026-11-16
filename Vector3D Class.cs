@@ -222,7 +222,7 @@ namespace Vector3DProcesses
 
         public static float DotProduct(Vector3D a, Vector3D b) //Calculates the dot product of 2 vectors
         {
-            float dotProd = (a.x * b.x) + (a.y + b.y) + (a.z * b.z);
+            float dotProd = (a.x * b.x) + (a.y * b.y) + (a.z * b.z);
             return dotProd;
         }
 
@@ -232,20 +232,19 @@ namespace Vector3DProcesses
             return theta;
         }
 
-        public static Vector3D GetParallelProj(Vector3D u, Vector3D v) //Gets the parallel projection of vector u onto vector v
+        public static Vector3D GetParallelProj(Vector3D u, Vector3D v)
         {
             float value = DotProduct(u, v);
             value /= v.GetMagSq();
-            return new Vector3D(value * v.GetX(), value * v.GetY(), value * v.GetZ());
-
+            return value * v;
         }
 
-        public static Vector3D GetPerpProj(Vector3D u, Vector3D v) //Gets the perpendicular projection of vector u onto vector v
+        public static Vector3D GetPerpProj(Vector3D u, Vector3D v)
         {
             return u - GetParallelProj(u, v);
         }
 
-        public static Vector3D CrossProductComponent(Vector3D u, Vector3D v) //Returns the cross product of vectors U and V
+        public static Vector3D CrossProductComponent(Vector3D u, Vector3D v)
         {
             float x = u.y * v.z - u.z * v.y;
             float y = u.z * v.x - u.x * v.z;
@@ -253,13 +252,13 @@ namespace Vector3DProcesses
             return new Vector3D(x, y, z);
         }
 
-        public static Vector3D SetToClosestPointOnLine(Vector3D Q, Vector3D P, Vector3D d) //Returns the closest point on line d to the position vector Q
+        public static Vector3D SetToClosestPointOnLine(Vector3D Q, Vector3D P, Vector3D d)
         {
             Vector3D PQ = Q - P;
             return new Vector3D(P + GetParallelProj(PQ, d));
         }
 
-        public static Vector3D SetToClosestPointOnPlane(Vector3D Q, Vector3D P, Vector3D n) //Returns the closest point on a plane with normal n to the position vector Q
+        public static Vector3D SetToClosestPointOnPlane(Vector3D Q, Vector3D P, Vector3D n)
         {
             Vector3D PQ = Q - P;
             return new Vector3D(Q - GetParallelProj(PQ, n));

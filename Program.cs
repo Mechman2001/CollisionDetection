@@ -15,6 +15,7 @@ internal class Program
         Console.WriteLine("Type B for Sphere and Sphere collision");
         Console.WriteLine("Type C for Circle and Line collision");
         Console.WriteLine("Type D for Sphere and Plane collision");
+        Console.Write(">");
 
         char choice = char.Parse(Console.ReadLine()); //Simulation chosen by the user
 
@@ -194,6 +195,7 @@ internal class Program
 
                 velocity = HandleSphereCollisionVelocity(velocity, coefficient, normal); //Resolve collision by reflecting velocity
                 Console.WriteLine($"Post collision velocity: {velocity.PrintRect()}");
+                Console.WriteLine("normal" + normal.PrintRect());
                 break;
             }
             else Console.WriteLine("The circle is not colliding with the line");
@@ -253,6 +255,8 @@ internal class Program
                 Console.WriteLine($"The sphere collided with the plane at position: {spherePos.PrintRect()}");
                 velocity = HandleSphereCollisionVelocity(velocity, coefficient, normal); //Resolve collision by reflecting velocity
                 Console.WriteLine($"Post collision velocity: {velocity.PrintRect()}");
+                Console.WriteLine("normal" + normal.PrintRect());
+                Console.WriteLine("sphere pos:" + spherePos.PrintRect());
                 break;
             }
             else Console.WriteLine("The sphere is not colliding with the plane");
